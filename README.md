@@ -36,8 +36,8 @@ Open http://localhost:8000.
 A few personal details are intentionally left unconfigured rather than fabricated:
 
 1. Add the preferred public email address and connect the contact form or email link.
-2. Add the final CV PDF (for example, `public/cv-mohamed-massous.pdf`) and link it from the contact section.
-3. Add the public Red Hat and AWS credential verification URLs.
+2. Upload `Mohamed_Massous_Resume.pdf` to the repository root on this branch. The portfolio's CV link already points to that filename.
+3. Credential verification links are configured for RHCSA, RHCE and AWS Certified Cloud Practitioner.
 4. Confirm the project descriptions and any additional work you want to showcase.
 
 The CloudOps Manager project is presented as a learning/personal project, and its monitoring graphic is explicitly marked as simulated. No live infrastructure or uptime claims are made.
