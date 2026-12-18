@@ -27,6 +27,7 @@ check((html.match(/<h1\b/gi) || []).length === 1, 'Exactly one primary page head
 check(/<title>[^<]{10,}<\/title>/i.test(html), 'Document title is present');
 check(/name=["']description["']\s+content=["'][^"']{50,}/i.test(html), 'SEO description is present');
 check(/name=["']viewport["']/i.test(html), 'Responsive viewport metadata is present');
+check(existsSync(resolve('robots.txt')) && existsSync(resolve('sitemap.xml')), 'Crawler instructions and XML sitemap exist');
 check(/id=["']main-content["']/.test(html) && /class=["']skip-link["']/.test(html), 'Skip link and main landmark are present');
 check(/aria-modal=["']true["']/.test(html) && /role=["']dialog["']/.test(html), 'Command palette has dialog semantics');
 check(/Mohamed_Massous_Resume\.pdf/.test(html) && existsSync(resolve('Mohamed_Massous_Resume.pdf')), 'CV download target exists');
