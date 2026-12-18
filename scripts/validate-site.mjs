@@ -39,6 +39,20 @@ check(/aria-expanded/.test(html) && /setAttribute\('aria-expanded'/.test(js), 'M
 check(/ArrowDown/.test(js) && /ArrowUp/.test(js) && /command-search/.test(js), 'Command palette supports arrow-key navigation');
 check(/new Function|eval\s*\(/.test(js) === false, 'No dynamic code evaluation');
 
+const translationKeys = [...new Set([...html.matchAll(/data-i18n=["']([^"']+)["']/g)].map((match) => match[1]))];
+const missingTranslations = translationKeys.filter((key) => (js.match(new RegExp("'" + key.replace(/[.*+?^$\{\}()|[\]\\\\]/g, '\\\\check(/new Function|eval\s*\(/.test(js) === false, 'No dynamic code evaluation');') + "'\\s*:", 'g')) || []).length < 2);
+check(missingTranslations.length === 0, missingTranslations.length ? 'All language keys exist in French and Arabic: ' + missingTranslations.join(', ') : 'All visible translated elements have French and Arabic strings');
+
+const unsafeExternalLinks = [...html.matchAll(/<a\\b[^>]*target=["']_blank["'][^>]*>/gi)].map((match) => match[0]).filter((tag) => !/rel=["'][^"']*(?:noopener|noreferrer)/i.test(tag));
+check(unsafeExternalLinks.length === 0, unsafeExternalLinks.length ? 'External new-tab links use safe rel attributes' : 'External new-tab links use safe rel attributes');
+
+const rootBlock = css.match(/:root\\s*\\{([^}]+)\\}/i)?.[1] || '';
+const bg = rootBlock.match(/--bg:(#[0-9a-f]{6})/i)?.[1];
+const muted = rootBlock.match(/--muted:(#[0-9a-f]{6})/i)?.[1];
+const luminance = (hex) => { const values = hex.match(/[0-9a-f]{2}/gi).map((part) => parseInt(part, 16) / 255).map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4); return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2]; };
+const contrast = bg && muted ? (Math.max(luminance(bg), luminance(muted)) + 0.05) / (Math.min(luminance(bg), luminance(muted)) + 0.05) : 0;
+check(contrast >= 4.5, 'Muted text contrast reaches WCAG AA (4.5:1)');
+
 if (fail.length) {
   console.error('\nValidation failed:');
   for (const message of fail) console.error('✗ ' + message);
