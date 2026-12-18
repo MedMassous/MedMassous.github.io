@@ -1,39 +1,113 @@
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(() => {
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const boot=$('#boot');
-if(reduceMotion){boot.classList.add('done')}else{let n=0;const logs=['Loading kernel modules…','Mounting /home/massous…','Starting infrastructure services…','System ready.'];const timer=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*13));$('#boot-percent').textContent=String(n).padStart(2,'0');$('.boot-line i').style.width=n+'%';$('#boot-log').textContent=logs[Math.min(3,Math.floor(n/26))];if(n>=100){clearInterval(timer);setTimeout(()=>boot.classList.add('done'),350)}},105)}
-$('#year').textContent=new Date().getFullYear();
-const themeButton=$('#theme');function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('mm-theme',t)}catch(e){}themeButton.textContent=t==='dark'?'☼':'◐'}setTheme(document.documentElement.dataset.theme||'light');themeButton.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
-$('#menu-toggle').addEventListener('click',()=>$('#nav').classList.toggle('open'));$$('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
-$('#back-top').addEventListener('click',()=>scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'}));
-const toast=$('#toast');let toastTimer;function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
-const translations={
- fr:{'nav.journey':'Parcours','nav.about':'À propos','nav.work':'Projets','nav.stack':'Compétences','nav.credentials':'Certifications','nav.contact':'Me contacter','hero.eyebrow':'INFRASTRUCTURE CLOUD · TEK-UP','hero.title':'Je construis les<br><em>fondations</em><br>du monde numérique','hero.lead':'Linux d’abord. Esprit infrastructure. Je m’intéresse aux systèmes fiables, automatisés et compréhensibles.','hero.primary':'Voir mes projets','hero.secondary':'À propos de moi','hero.based':'BASÉ À','hero.focus':'FOCUS ACTUEL','about.kicker':'DERRIÈRE LE TERMINAL','about.title':'Curieux de nature.<br><em>L’infrastructure</em> par choix.','about.body':'Je suis Mohamed, étudiant en gestion des infrastructures cloud à TEK-UP en Tunisie. Je m’intéresse aux couches invisibles : systèmes, réseaux, calcul et automatisation.','about.body2':'Mon parcours est centré sur Linux, avec un intérêt croissant pour le cloud et l’automatisation. J’aime comprendre les systèmes, diagnostiquer les problèmes et documenter mes apprentissages.','work.kicker':'CONSTRUIRE, TESTER, DOCUMENTer','work.title':'Des projets<br><em>concrets.</em>','work.aside':'Une sélection de travaux pratiques autour de l’infrastructure, de l’automatisation et de leurs outils.','stack.kicker':'MES OUTILS','stack.title':'Une boîte à<br><em>outils pratique.</em>','stack.aside':'Des technologies explorées à travers les cours, les certifications et les travaux pratiques.'},
- ar:{'nav.journey':'المسار','nav.about':'نبذة','nav.work':'المشاريع','nav.stack':'المهارات','nav.credentials':'الشهادات','nav.contact':'تواصل معي','hero.eyebrow':'إدارة البنية التحتية السحابية · TEK-UP','hero.title':'أبني<br><em>الأساسات</em><br>التي تحرّك التقنية','hero.lead':'لينكس أولاً. عقلية البنية التحتية. أركز على أنظمة موثوقة وآلية وسهلة الفهم.','hero.primary':'اكتشف أعمالي','hero.secondary':'نبذة عني','hero.based':'الموقع','hero.focus':'التركيز الحالي','about.kicker':'الشخص خلف الطرفية','about.title':'فضولي بطبعي.<br><em>البنية التحتية</em> باختياري.','about.body':'أنا محمد، طالب إدارة البنية التحتية السحابية في جامعة TEK-UP بتونس. أهتم بالطبقات التي لا يراها معظم الناس: أنظمة التشغيل والشبكات والحوسبة والأتمتة.','about.body2':'مساري يركز على لينكس، مع اهتمام متزايد بالمنصات السحابية وأتمتة البنية التحتية. أستمتع بفهم الأنظمة واستكشاف الأعطال وتوثيق ما أتعلمه.','work.kicker':'بناء وتجربة وتوثيق','work.title':'مشاريع<br><em>بهدف.</em>','work.aside':'مجموعة من الأعمال التطبيقية التي تستكشف البنية التحتية والأتمتة والأدوات المرتبطة بها.','stack.kicker':'أدوات أستخدمها','stack.title':'مجموعة أدوات<br><em>عملية.</em>','stack.aside':'تقنيات أتعرف عليها من خلال الدراسة والشهادات والمختبرات العملية.'}
-};
-let lang='en';const langBtn=$('#language');function setLanguage(next){lang=next;document.documentElement.lang=next;document.documentElement.dir=next==='ar'?'rtl':'ltr';langBtn.textContent=next.toUpperCase();$$('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;const val=next==='en'?null:translations[next]?.[key];if(val)el.innerHTML=val;else if(next==='en'){const original=el.dataset.en;if(original)el.innerHTML=original}});try{localStorage.setItem('mm-lang',next)}catch(e){}}$$('[data-i18n]').forEach(el=>el.dataset.en=el.innerHTML);langBtn.addEventListener('click',()=>setLanguage(lang==='en'?'fr':lang==='fr'?'ar':'en'));try{const savedLang=localStorage.getItem('mm-lang');if(savedLang&&savedLang!=='en')setLanguage(savedLang)}catch(e){}
-const terminal=$('#terminal-screen'),form=$('#terminal-form'),input=$('#terminal-command');let history=[],historyIndex=0;function line(content,cls=''){const p=document.createElement('p');if(cls)p.className=cls;p.textContent=content;terminal.append(p);terminal.scrollTop=terminal.scrollHeight}
-const commands={
- help:()=>['Available commands:','  help       Show this message','  whoami     About Mohamed','  ls         Explore portfolio sections','  skills     List technical focus areas','  projects   Show selected project','  certs      List certifications','  date       Show local date','  clear      Clear terminal','  neofetch   Display system profile','  sudo       Nice try.'],
- whoami:()=>['Mohamed Massous','Cloud Infrastructure Management student · TEK-UP University','Focus: Linux · Cloud · Automation','Location: Ariana, Tunisia'],
- ls:()=>['about/   projects/   skills/   certifications/   contact/'],
- skills:()=>['[systems]       Linux · RHEL 9 · SSH · systemd · firewalld','[automation]    Ansible · Playbooks · Roles · Git','[cloud]         AWS fundamentals · Virtualization','[platform]      Docker · Podman · Docker Compose'],
- projects:()=>['cloudops-manager/','Cloud operations dashboard · Next.js · NestJS · PostgreSQL · Prisma · Docker','github.com/MedMassous/cloudops-manager'],
- certs:()=>['Red Hat Certified System Administrator (RHCSA) — 2026','Red Hat Ansible certifications — 2026','AWS Certified Cloud Practitioner (CLF-C02) — 2026'],
- date:()=>[new Date().toString()],
- neofetch:()=>['       .--.       massous@portfolio','      |o_o |      ------------------','      |:_/ |      OS: Portfolio Linux (simulated)','     //   \\      Role: Cloud Infrastructure student','    (|     | )    Shell: massous-shell 1.0','   /'+'\\_   _/\\    Focus: Linux / Cloud / Automation','   \\___)=(___/   Status: learning & building'],
- sudo:()=>['Permission denied: nice try :)','This shell is a portfolio demo, not a real operating system.']
-};
-function runCommand(raw){const cmd=raw.trim();if(!cmd)return;line('massous@portfolio:~$ '+cmd,'command-echo');history.push(cmd);historyIndex=history.length;const key=cmd.toLowerCase().split(/\s+/)[0];if(key==='clear'){terminal.replaceChildren();return}if(key==='exit'){line('There is nowhere to exit. You are already home.');return}if(commands[key])commands[key]().forEach(t=>line(t));else line('command not found: '+key+' — type help for available commands','terminal-muted')}
-form.addEventListener('submit',e=>{e.preventDefault();runCommand(input.value);input.value=''});input.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);input.value=history[historyIndex]||''}if(e.key==='ArrowDown'){historyIndex=Math.min(history.length,historyIndex+1);input.value=history[historyIndex]||''}});
-$$('[data-command]').forEach(b=>b.addEventListener('click',()=>{runCommand(b.dataset.command);input.focus()}));$('#terminal-clear').addEventListener('click',()=>terminal.replaceChildren());
-const overlay=$('#command-overlay'),search=$('#command-search');function openPalette(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');search.value='';search.focus()}function closePalette(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}if(e.key==='Escape')closePalette()});overlay.addEventListener('click',e=>{if(e.target===overlay)closePalette()});$$('[data-jump]').forEach(b=>b.addEventListener('click',()=>{closePalette();$(b.dataset.jump).scrollIntoView({behavior:reduceMotion?'auto':'smooth'})}));search.addEventListener('input',()=>{const q=search.value.toLowerCase();$$('.command-results button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))});
-if(!reduceMotion&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});$$('.section,.project-feature,.stack-card,.credential').forEach(el=>{el.setAttribute('data-reveal','');io.observe(el)})}
-if(!reduceMotion&&matchMedia('(pointer:fine)').matches){const art=$('.hero-art');art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;art.style.transform='rotateY('+x*7+'deg) rotateX('+(-y*7)+'deg)'});art.addEventListener('pointerleave',()=>art.style.transform='')}
-let secret='';document.addEventListener('keydown',e=>{if(e.key.length===1){secret=(secret+e.key.toLowerCase()).slice(-8);if(secret.endsWith('massous'))notify('Easter egg unlocked · Welcome, operator.')}});document.addEventListener('click',e=>{if(e.target.closest('a,button')){const link=e.target.closest('a,button');if(link&&link.id!=='theme'&&link.id!=='language'&&link.id!=='menu-toggle'&&!reduceMotion){/* quiet micro-interaction */}}});
-if(!sessionStorage.getItem('mm-welcomed')){setTimeout(()=>notify('Tip: press ⌘K / Ctrl+K to navigate'),1800);sessionStorage.setItem('mm-welcomed','1')}
+if(boot){if(reduced)boot.classList.add('done');else setTimeout(()=>boot.classList.add('done'),420);}
+$('#year') && ($('#year').textContent=String(new Date().getFullYear()));
 
-let soundEnabled=false,audioContext=null;
-const soundButton=$('#sound');
-function chirp(){if(!soundEnabled)return;try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(620,audioContext.currentTime);osc.frequency.exponentialRampToValueAtTime(880,audioContext.currentTime+.07);gain.gain.setValueAtTime(.045,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.11);osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.12)}catch(e){}}
-soundButton.addEventListener('click',()=>{soundEnabled=!soundEnabled;soundButton.style.color=soundEnabled?'var(--green)':'';soundButton.title='Sound effects '+(soundEnabled?'on':'off');notify('Sound effects '+(soundEnabled?'enabled':'disabled'));chirp()});
+const themeButton=$('#theme'), systemTheme=matchMedia('(prefers-color-scheme: dark)');
+function setTheme(value,save=true){
+ const theme=value==='dark'?'dark':'light';document.documentElement.dataset.theme=theme;
+ if(themeButton){const dark=theme==='dark';themeButton.textContent=dark?'☼':'◐';themeButton.setAttribute('aria-pressed',String(dark));themeButton.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');themeButton.title=dark?'Switch to light theme':'Switch to dark theme';}
+ if(save)try{localStorage.setItem('mm-theme',theme)}catch(_){}
+}
+let savedTheme=null;try{savedTheme=localStorage.getItem('mm-theme')}catch(_){}
+setTheme(savedTheme||(systemTheme.matches?'dark':'light'),Boolean(savedTheme));
+themeButton?.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+systemTheme.addEventListener?.('change',e=>{let saved=null;try{saved=localStorage.getItem('mm-theme')}catch(_){}if(!saved)setTheme(e.matches?'dark':'light',false)});
+
+const toast=$('#toast');let toastTimer;
+function notify(message){if(!toast)return;toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400);}
+
+const translations={
+fr:{
+'nav.about':'À propos','nav.work':'Projets','nav.stack':'Compétences','nav.journey':'Parcours','nav.credentials':'Certifications','nav.contact':'Me contacter',
+'hero.eyebrow':'GESTION DES INFRASTRUCTURES CLOUD · TEK-UP','hero.title':'Je construis les<br><em>fondations</em><br>qui font avancer la tech.','hero.lead':'Linux d’abord. Esprit infrastructure. Je m’intéresse aux systèmes fiables, automatisés et compréhensibles.','hero.primary':'Voir mes projets','hero.secondary':'À propos de moi','hero.based':'SITUÉ À','hero.focus':'FOCUS ACTUEL',
+'about.kicker':'DERRIÈRE LE TERMINAL','about.title':'Curieux de nature.<br><em>L’infrastructure</em> par choix.','about.body':'Je suis Mohamed, étudiant en gestion des infrastructures cloud à TEK-UP en Tunisie. Je m’intéresse aux couches invisibles : systèmes, réseaux, calcul et automatisation.','about.body2':'Mon parcours est centré sur Linux, avec un intérêt croissant pour le cloud et l’automatisation. J’aime comprendre les systèmes, diagnostiquer les problèmes et documenter mes apprentissages.','about.fact1':'Apprendre en construisant','about.fact1s':'Labs, expériences et outils réels','about.fact2':'Penser en systèmes','about.fact2s':'D’un hôte unique jusqu’au cloud','about.fact3':'Privilégier la fiabilité','about.fact3s':'Répétable, observable, clair',
+'work.kicker':'CONSTRUIRE, TESTER, DOCUMENTER','work.title':'Des projets<br><em>concrets.</em>','work.aside':'Une sélection de travaux pratiques autour de l’infrastructure, de l’automatisation et de leurs outils.',
+'stack.kicker':'MES OUTILS','stack.title':'Une boîte à<br><em>outils pratique.</em>','stack.aside':'Des technologies explorées à travers les cours, les certifications et les travaux pratiques.',
+'lab.kicker':'UN PEU DE PRATIQUE','lab.title':'Entrez dans le<br><em>terminal.</em>','lab.description':'Un petit shell simulé. Essayez quelques commandes pour explorer ce portfolio — aucun accès à un vrai système.',
+'journey.kicker':'MON PARCOURS','journey.title':'Apprendre par<br><em>la pratique.</em>','journey.aside':'Un aperçu de mon parcours académique et de mes premières expériences pratiques.','journey.education':'FORMATION','journey.experience':'EXPÉRIENCE',
+'credentials.kicker':'APPRENTISSAGE VALIDÉ','credentials.title':'La preuve du<br><em>progrès.</em>','credentials.aside':'Des certifications qui reflètent mon engagement envers l’administration Linux, l’automatisation et le cloud.','credentials.note':'Vérifiez chaque certification via son badge public Credly.',
+'contact.kicker':'PRÊT POUR LA SUITE','contact.title':'Construisons<br>quelque chose de <em>solide.</em>','contact.copy':'Linux, infrastructure cloud ou automatisation vous intéressent ? Je suis ouvert aux échanges et aux opportunités de stage.','contact.availability':'Ouvert aux opportunités de stage','footer.tagline':'CONÇU ET DÉVELOPPÉ AVEC CURIOSITÉ.'
+},
+ar:{
+'nav.about':'نبذة','nav.work':'المشاريع','nav.stack':'المهارات','nav.journey':'المسار','nav.credentials':'الشهادات','nav.contact':'تواصل معي',
+'hero.eyebrow':'إدارة البنية التحتية السحابية · TEK-UP','hero.title':'أبني<br><em>الأساسات</em><br>التي تحرّك التقنية.','hero.lead':'لينكس أولاً. عقلية البنية التحتية. أركز على أنظمة موثوقة وآلية وسهلة الفهم.','hero.primary':'اكتشف أعمالي','hero.secondary':'نبذة عني','hero.based':'الموقع','hero.focus':'التركيز الحالي',
+'about.kicker':'الشخص خلف الطرفية','about.title':'فضولي بطبعي.<br><em>البنية التحتية</em> باختياري.','about.body':'أنا محمد، طالب إدارة البنية التحتية السحابية في جامعة TEK-UP بتونس. أهتم بالطبقات التي لا يراها معظم الناس: أنظمة التشغيل والشبكات والحوسبة والأتمتة.','about.body2':'مساري يركز على لينكس، مع اهتمام متزايد بالمنصات السحابية وأتمتة البنية التحتية. أستمتع بفهم الأنظمة واستكشاف الأعطال وتوثيق ما أتعلمه.','about.fact1':'التعلم بالتطبيق','about.fact1s':'مختبرات وتجارب وأدوات حقيقية','about.fact2':'التفكير بمنظومة متكاملة','about.fact2s':'من جهاز واحد إلى السحابة','about.fact3':'التركيز على الاعتمادية','about.fact3s':'قابل للتكرار والمراقبة وواضح',
+'work.kicker':'بناء وتجربة وتوثيق','work.title':'مشاريع<br><em>عملية.</em>','work.aside':'مجموعة من الأعمال التطبيقية التي تستكشف البنية التحتية والأتمتة والأدوات المرتبطة بها.',
+'stack.kicker':'أدوات أستخدمها','stack.title':'مجموعة أدوات<br><em>عملية.</em>','stack.aside':'تقنيات أتعرف عليها من خلال الدراسة والشهادات والمختبرات العملية.',
+'lab.kicker':'تجربة عملية','lab.title':'ادخل إلى<br><em>الطرفية.</em>','lab.description':'واجهة أوامر تجريبية. جرّب بعض الأوامر لاستكشاف هذا الموقع — لا يوجد وصول إلى نظام حقيقي.',
+'journey.kicker':'رحلتي حتى الآن','journey.title':'التعلم من خلال<br><em>التطبيق.</em>','journey.aside':'لمحة عن مساري الأكاديمي وبداياتي في التجربة العملية.','journey.education':'التعليم','journey.experience':'الخبرة',
+'credentials.kicker':'تعلم موثّق','credentials.title':'دليل على<br><em>التقدم.</em>','credentials.aside':'شهادات تعكس التزامي بأساسيات إدارة لينكس والأتمتة والحوسبة السحابية.','credentials.note':'يمكن التحقق من كل شهادة عبر شارتها العامة على Credly.',
+'contact.kicker':'مستعد للخطوة القادمة','contact.title':'لنبنِ شيئاً<br><em>متيناً.</em>','contact.copy':'هل تهتم بلينكس أو البنية التحتية السحابية أو الأتمتة؟ أنا منفتح للتواصل وفرص التدريب.','contact.availability':'متاح لفرص التدريب','footer.tagline':'صُمم وطُوّر بدافع الفضول.'
+}};
+const langButton=$('#language'),translated=$$('[data-i18n]');translated.forEach(el=>el.dataset.enHtml=el.innerHTML);
+let language='en';
+function setLanguage(next,save=true){
+ language=['en','fr','ar'].includes(next)?next:'en';document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
+ translated.forEach(el=>{const key=el.dataset.i18n;el.innerHTML=language==='en'?el.dataset.enHtml:(translations[language]?.[key]||el.dataset.enHtml);});
+ if(langButton){langButton.textContent=language.toUpperCase();langButton.title='Language: '+({en:'English',fr:'Français',ar:'العربية'}[language]);langButton.setAttribute('aria-label','Change language. Current language: '+language);}
+ if(save)try{localStorage.setItem('mm-lang',language)}catch(_){}
+}
+try{setLanguage(localStorage.getItem('mm-lang')||'en',false)}catch(_){setLanguage('en',false)}
+langButton?.addEventListener('click',()=>setLanguage(language==='en'?'fr':language==='fr'?'ar':'en'));
+
+const nav=$('#nav'),menu=$('#menu-toggle');
+function closeMenu(){nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');menu?.setAttribute('aria-label','Open menu');}
+menu?.addEventListener('click',()=>{const open=!nav?.classList.contains('open');nav?.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu');if(open)nav?.querySelector('a')?.focus();});
+$$('#nav a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('click',e=>{if(nav?.classList.contains('open')&&!e.target.closest('#nav,#menu-toggle'))closeMenu();});
+$('#back-top')?.addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+
+const navLinks=new Map($$('#nav a[href^="#"]').map(a=>[a.getAttribute('href').slice(1),a]));
+if('IntersectionObserver'in window){
+ const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.removeAttribute('aria-current'));navLinks.get(entry.target.id)?.setAttribute('aria-current','location');}}),{rootMargin:'-30% 0px -60% 0px'});
+ ['about','work','stack','journey','credentials'].forEach(id=>{const el=document.getElementById(id);if(el)activeObserver.observe(el);});
+}
+
+const terminal=$('#terminal-screen'),terminalForm=$('#terminal-form'),terminalInput=$('#terminal-command'),history=[];let historyIndex=0;
+function printLine(value,cls=''){if(!terminal)return;const p=document.createElement('p');p.textContent=value;if(cls)p.className=cls;terminal.append(p);while(terminal.children.length>60)terminal.firstElementChild?.remove();terminal.scrollTop=terminal.scrollHeight;}
+const commands={
+help:()=>['Commands: help, whoami, ls, skills, projects, certs, date, neofetch, clear, exit'],
+whoami:()=>['Mohamed Massous','Cloud Infrastructure Management student · TEK-UP University','Focus: Linux · Cloud · Automation','Location: Ariana, Tunisia'],
+ls:()=>['about/  projects/  skills/  certifications/  contact/'],
+skills:()=>['Linux · RHEL 9 · SSH · systemd · firewalld','Ansible · Playbooks · Roles · Git','AWS fundamentals · VMware · Virtualization','Docker · Podman · Docker Compose'],
+projects:()=>['cloudops-manager/','Next.js · NestJS · PostgreSQL · Prisma · Docker Compose','github.com/MedMassous/cloudops-manager'],
+certs:()=>['RHCSA — 2026','Red Hat Ansible certifications — 2026','AWS Certified Cloud Practitioner — 2026'],
+date:()=>[new Date().toLocaleString()],
+neofetch:()=>['MASSOUS / PORTFOLIO','OS: simulated portfolio shell','Role: Cloud Infrastructure student','Focus: Linux / Cloud / Automation','Status: learning & building'],
+sudo:()=>['Permission denied: nice try :)','This is a simulated portfolio terminal, not a real shell.']
+};
+function runCommand(raw){const cmd=raw.trim();if(!cmd)return;printLine('massous@portfolio:~$ '+cmd,'command-echo');history.push(cmd);historyIndex=history.length;const key=cmd.toLowerCase().split(/\s+/)[0];if(key==='clear'){terminal?.replaceChildren();return;}if(key==='exit'){printLine('There is nowhere to exit. You are already home.');return;}if(commands[key])commands[key]().forEach(line=>printLine(line));else printLine('command not found: '+key+' — type help for available commands','terminal-muted');}
+terminalForm?.addEventListener('submit',e=>{e.preventDefault();runCommand(terminalInput?.value||'');if(terminalInput)terminalInput.value='';});
+terminalInput?.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);terminalInput.value=history[historyIndex]||'';}if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(history.length,historyIndex+1);terminalInput.value=history[historyIndex]||'';}});
+$$('[data-command]').forEach(b=>b.addEventListener('click',()=>{runCommand(b.dataset.command||'');terminalInput?.focus();}));
+$('#terminal-clear')?.addEventListener('click',()=>terminal?.replaceChildren());
+
+const overlay=$('#command-overlay'),dialog=$('.command-box',overlay||document),search=$('#command-search'),palette=$$('.command-results [data-jump]'),empty=$('#command-empty');
+let priorFocus=null,activeIndex=0;
+const visibleItems=()=>palette.filter(b=>!b.hidden);
+function refreshPalette(){const items=visibleItems();items.forEach((b,i)=>{b.classList.toggle('is-active',i===activeIndex);b.setAttribute('aria-selected',String(i===activeIndex));});if(items.length)items[activeIndex]?.scrollIntoView({block:'nearest'});if(empty)empty.hidden=items.length>0;}
+function filterPalette(){const q=(search?.value||'').trim().toLowerCase();palette.forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q));activeIndex=0;refreshPalette();}
+function openPalette(){if(!overlay)return;priorFocus=document.activeElement;overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');if(search){search.value='';filterPalette();search.focus();}}
+function closePalette(){if(!overlay)return;overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');priorFocus?.focus?.();}
+search?.addEventListener('input',filterPalette);
+search?.addEventListener('keydown',e=>{const items=visibleItems();if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(items.length)activeIndex=(activeIndex+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;refreshPalette();}if(e.key==='Enter'){e.preventDefault();items[activeIndex]?.click();}});
+palette.forEach(b=>b.addEventListener('click',()=>{const target=document.querySelector(b.dataset.jump||'');closePalette();target?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});target?.focus?.({preventScroll:true});}));
+overlay?.addEventListener('click',e=>{if(e.target===overlay)closePalette();});
+dialog?.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const focusable=$$('input:not([disabled]),button:not([disabled])',dialog).filter(el=>!el.hidden);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();overlay?.classList.contains('open')?closePalette():openPalette();}if(e.key==='Escape'){if(overlay?.classList.contains('open'))closePalette();closeMenu();}});
+
+if(!reduced&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});$$('.section,.project-feature,.project-secondary,.stack-card,.credential').forEach(el=>{el.setAttribute('data-reveal','');observer.observe(el);});}
+
+const art=$('.hero-art');if(art&&!reduced&&matchMedia('(pointer: fine)').matches){art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;art.style.transform='perspective(900px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg)';});art.addEventListener('pointerleave',()=>art.style.transform='');}
+
+const soundButton=$('#sound');let soundOn=false,audio=null;
+function chirp(){if(!soundOn)return;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audio ||= new Audio();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(620,audio.currentTime);o.frequency.exponentialRampToValueAtTime(880,audio.currentTime+.07);g.gain.setValueAtTime(.03,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.11);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.12);}catch(_){}}
+soundButton?.addEventListener('click',()=>{soundOn=!soundOn;soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.setAttribute('aria-label',soundOn?'Disable sound effects':'Enable sound effects');soundButton.title='Sound effects '+(soundOn?'on':'off');notify('Sound effects '+(soundOn?'enabled':'disabled'));chirp();});
+
+let secret='';document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select,[contenteditable="true"]')||e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1)return;secret=(secret+e.key.toLowerCase()).slice(-7);if(secret==='massous'){notify('Easter egg unlocked · Welcome, operator.');secret='';}});
+if(!reduced&&!matchMedia('(max-width: 650px)').matches)setTimeout(()=>notify('Tip: press Ctrl/⌘ + K to navigate'),1800);
+})();
