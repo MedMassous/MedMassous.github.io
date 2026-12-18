@@ -89,7 +89,7 @@ $('#terminal-clear')?.addEventListener('click',()=>terminal?.replaceChildren());
 const overlay=$('#command-overlay'),dialog=$('.command-box',overlay||document),search=$('#command-search'),palette=$$('.command-results [data-jump]'),empty=$('#command-empty');
 let priorFocus=null,activeIndex=0;
 const visibleItems=()=>palette.filter(b=>!b.hidden);
-function refreshPalette(){const items=visibleItems();items.forEach((b,i)=>{b.classList.toggle('is-active',i===activeIndex);b.setAttribute('aria-selected',String(i===activeIndex));});if(items.length)items[activeIndex]?.scrollIntoView({block:'nearest'});if(empty)empty.hidden=items.length>0;}
+function refreshPalette(){const items=visibleItems();items.forEach((b,i)=>{b.classList.toggle('is-active',i===activeIndex);b.setAttribute('aria-pressed',String(i===activeIndex));});if(items.length)items[activeIndex]?.scrollIntoView({block:'nearest'});if(empty)empty.hidden=items.length>0;}
 function filterPalette(){const q=(search?.value||'').trim().toLowerCase();palette.forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q));activeIndex=0;refreshPalette();}
 function openPalette(){if(!overlay)return;priorFocus=document.activeElement;overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');if(search){search.value='';filterPalette();search.focus();}}
 function closePalette(){if(!overlay)return;overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');priorFocus?.focus?.();}
