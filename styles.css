@@ -76,3 +76,36 @@ html[dir=rtl] .journey-item:before{left:auto;right:-4px}
 html[dir=rtl] .journey-item ul{padding-left:0;padding-right:16px}
 html[dir=rtl] .credential-valid{text-align:left}
 html[dir=rtl] .contact-links>a:hover{padding-inline-start:0;padding-inline-end:8px}
+
+
+/* Readability scale */
+body{font-size:15px;line-height:1.75}
+.nav{font-size:11px}
+.hero-lead{font-size:16px;line-height:1.8}
+.section-aside{font-size:13px;line-height:1.85}
+.about-body p{font-size:14px;line-height:1.9}
+.project-info p{font-size:13px;line-height:1.85}
+.project-secondary-info p{font-size:12px;line-height:1.85}
+.tag-row span{font-size:9px}
+.stack-card p{font-size:11px;line-height:1.8}
+.stack-tags span{font-size:8px}
+.journey-item p,.journey-item li{font-size:11px;line-height:1.8}
+.credential-main p{font-size:11px}
+.credential-main>span,.credential-valid span{font-size:9px}
+.credential-note{font-size:10px}
+.contact-copy{font-size:13px;line-height:1.9}
+.availability b{font-size:11px}
+.availability small{font-size:10px}
+.contact-links b{font-size:13px}
+.contact-links small{font-size:10px}
+.project-note{font-size:10px}
+@media(max-width:650px){
+ .hero-lead{font-size:14px}
+ .section-aside{font-size:12px}
+ .project-info p{font-size:12px}
+ .stack-card p{font-size:10px}
+ .stack-tags span{font-size:7px}
+ .journey-item p,.journey-item li{font-size:10px}
+ .credential-main p{font-size:10px}
+ .contact-copy{font-size:12px}
+}
