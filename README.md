@@ -1,10 +1,10 @@
-# Mohamed Massous — Infrastructure Portfolio
+# Mohamed Massous — Cloud Infrastructure Portfolio
 
-A responsive, multilingual personal portfolio for Linux administration, cloud infrastructure and DevOps opportunities.
+A static, responsive portfolio focused on Linux system administration, cloud infrastructure, automation and DevOps foundations.
 
-## Preview locally
+## Run locally
 
-No build system or backend is required.
+No build system, database or backend is required.
 
 ```bash
 git clone https://github.com/MedMassous/MedMassous.github.io.git
@@ -14,42 +14,36 @@ python3 -m http.server 8000
 
 Open http://localhost:8000.
 
-## Stack
+## Technology
 
 - Semantic HTML, CSS and vanilla JavaScript
-- Responsive light/dark themes
-- English, French and Arabic (RTL) language support
+- Responsive light and dark themes
+- English, French and Arabic language switching with RTL layout
 - GitHub Pages deployment through GitHub Actions
-- No database, server or third-party form service
+- No runtime dependencies or third-party JavaScript libraries
 
-## Interactive details
+## Features
 
-- Lightweight boot sequence (respects reduced-motion preferences)
-- Interactive infrastructure-inspired hero graphic
+- Short boot animation that respects reduced-motion preferences
+- Interactive infrastructure-inspired hero artwork
 - Simulated Linux terminal (not a real shell)
-- Command palette: `Ctrl+K` / `⌘K`
+- Keyboard-accessible command palette: `Ctrl+K` / `⌘K`
 - Optional sound effects, disabled by default
-- Theme toggle, language toggle and Easter egg
+- Theme and language preferences
+- Responsive navigation and scroll-aware section links
+- Direct email, GitHub, LinkedIn and CV links
 
-## Before publishing
+## Quality checks
 
-A few personal details are intentionally left unconfigured rather than fabricated:
+Every deployment runs:
 
-1. Add the preferred public email address and connect the contact form or email link.
-2. Upload `Mohamed_Massous_Resume.pdf` to the repository root on this branch. The portfolio's CV link already points to that filename.
-3. Credential verification links are configured for RHCSA, RHCE and AWS Certified Cloud Practitioner.
-4. Confirm the project descriptions and any additional work you want to showcase.
+- `node --check script.js`
+- `node scripts/validate-site.mjs` to check page landmarks, IDs, in-page links, local assets, metadata, accessibility hooks and CSS structure.
 
-The CloudOps Manager project is presented as a learning/personal project, and its monitoring graphic is explicitly marked as simulated. No live infrastructure or uptime claims are made.
+The project is intentionally static. The contact email link opens the visitor's email client; there is no server-side contact form.
 
-## Deploy
+## Deployment
 
-1. Merge the feature branch into `main`.
-2. In the repository, open **Settings → Pages**.
-3. Set the build/deployment source to **GitHub Actions**.
-4. The included workflow deploys the repository root to GitHub Pages on each push to `main`.
+Pushes to `main` run validation first. GitHub Pages deploys only if the checks pass.
 
-The public site will be available at:
-
-`https://medmassous.github.io`
-
+Public site: https://medmassous.github.io/
