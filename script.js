@@ -30,7 +30,20 @@ fr:{
 'lab.kicker':'UN PEU DE PRATIQUE','lab.title':'Entrez dans le<br><em>terminal.</em>','lab.description':'Un petit shell simulé. Essayez quelques commandes pour explorer ce portfolio — aucun accès à un vrai système.',
 'journey.kicker':'MON PARCOURS','journey.title':'Apprendre par<br><em>la pratique.</em>','journey.aside':'Un aperçu de mon parcours académique et de mes premières expériences pratiques.','journey.education':'FORMATION','journey.experience':'EXPÉRIENCE',
 'credentials.kicker':'APPRENTISSAGE VALIDÉ','credentials.title':'La preuve du<br><em>progrès.</em>','credentials.aside':'Des certifications qui reflètent mon engagement envers l’administration Linux, l’automatisation et le cloud.','credentials.note':'Vérifiez chaque certification via son badge public Credly.',
-'contact.kicker':'PRÊT POUR LA SUITE','contact.title':'Construisons<br>quelque chose de <em>solide.</em>','contact.copy':'Linux, infrastructure cloud ou automatisation vous intéressent ? Je suis ouvert aux échanges et aux opportunités de stage.','contact.availability':'Ouvert aux opportunités de stage','footer.tagline':'CONÇU ET DÉVELOPPÉ AVEC CURIOSITÉ.'
+'contact.kicker':'PRÊT POUR LA SUITE','contact.title':'Construisons<br>quelque chose de <em>solide.</em>','contact.copy':'Linux, infrastructure cloud ou automatisation vous intéressent ? Je suis ouvert aux échanges et aux opportunités de stage.','contact.availability':'Ouvert aux opportunités de stage','footer.tagline':'CONÇU ET DÉVELOPPÉ AVEC CURIOSITÉ.',
+'work.cloudopsCopy':'Un tableau de bord d’opérations cloud qui réunit les ressources d’infrastructure, la supervision et le contrôle d’accès. Projet d’apprentissage orienté plateforme.',
+'work.douraCopy':'Une plateforme de tickets serverless basée sur AWS Lambda, DynamoDB, API Gateway et Cognito, avec un simulateur Python/Boto3 pour tester les pics de charge de trois agences.',
+'stack.linuxCopy':'Administration système : utilisateurs, permissions, services, stockage, réseau et dépannage.',
+'stack.automationCopy':'Configuration reproductible et automatisation des tâches avec les pratiques Infrastructure as Code.',
+'stack.cloudCopy':'Fondamentaux du cloud, calcul, stockage, réseau et environnements de laboratoire virtuels.',
+'stack.containerCopy':'Flux de travail conteneurisés et bases de l’orchestration de services.',
+'journey.tekupDegree':'Diplôme d’ingénierie · Gestion des infrastructures cloud',
+'journey.isigkDegree':'Licence · Business Intelligence',
+'journey.internTitle':'Stage en développement d’applications mobiles',
+'journey.intern1':'Mise en place de l’environnement de développement Flutter.',
+'journey.intern2':'Collaboration au sein d’une équipe Agile sur le développement et les tests d’une application mobile.',
+'journey.intern3':'Débogage et réalisation de tests fonctionnels.'
+
 },
 ar:{
 'nav.about':'نبذة','nav.work':'المشاريع','nav.stack':'المهارات','nav.journey':'المسار','nav.credentials':'الشهادات','nav.contact':'تواصل معي',
@@ -41,7 +54,20 @@ ar:{
 'lab.kicker':'تجربة عملية','lab.title':'ادخل إلى<br><em>الطرفية.</em>','lab.description':'واجهة أوامر تجريبية. جرّب بعض الأوامر لاستكشاف هذا الموقع — لا يوجد وصول إلى نظام حقيقي.',
 'journey.kicker':'رحلتي حتى الآن','journey.title':'التعلم من خلال<br><em>التطبيق.</em>','journey.aside':'لمحة عن مساري الأكاديمي وبداياتي في التجربة العملية.','journey.education':'التعليم','journey.experience':'الخبرة',
 'credentials.kicker':'تعلم موثّق','credentials.title':'دليل على<br><em>التقدم.</em>','credentials.aside':'شهادات تعكس التزامي بأساسيات إدارة لينكس والأتمتة والحوسبة السحابية.','credentials.note':'يمكن التحقق من كل شهادة عبر شارتها العامة على Credly.',
-'contact.kicker':'مستعد للخطوة القادمة','contact.title':'لنبنِ شيئاً<br><em>متيناً.</em>','contact.copy':'هل تهتم بلينكس أو البنية التحتية السحابية أو الأتمتة؟ أنا منفتح للتواصل وفرص التدريب.','contact.availability':'متاح لفرص التدريب','footer.tagline':'صُمم وطُوّر بدافع الفضول.'
+'contact.kicker':'مستعد للخطوة القادمة','contact.title':'لنبنِ شيئاً<br><em>متيناً.</em>','contact.copy':'هل تهتم بلينكس أو البنية التحتية السحابية أو الأتمتة؟ أنا منفتح للتواصل وفرص التدريب.','contact.availability':'متاح لفرص التدريب','footer.tagline':'صُمم وطُوّر بدافع الفضول.',
+'work.cloudopsCopy':'لوحة لإدارة عمليات السحابة تجمع موارد البنية التحتية والمراقبة والتحكم في الوصول. مشروع تعلّمي يركز على هندسة المنصات.',
+'work.douraCopy':'منصة لإدارة التذاكر دون خوادم باستخدام AWS Lambda وDynamoDB وAPI Gateway وCognito، مع محاكي Python/Boto3 لاختبار ذروة الطلب في ثلاثة فروع.',
+'stack.linuxCopy':'إدارة أنظمة التشغيل والمستخدمين والصلاحيات والخدمات والتخزين والشبكات واستكشاف الأعطال.',
+'stack.automationCopy':'إعدادات قابلة للتكرار وأتمتة المهام باستخدام ممارسات البنية التحتية ككود.',
+'stack.cloudCopy':'أساسيات السحابة والحوسبة والتخزين والشبكات وبيئات المختبرات الافتراضية.',
+'stack.containerCopy':'أساسيات تشغيل الحاويات وتنسيق الخدمات للبنية التحتية الحديثة.',
+'journey.tekupDegree':'شهادة هندسة · إدارة البنية التحتية السحابية',
+'journey.isigkDegree':'إجازة · ذكاء الأعمال',
+'journey.internTitle':'تدريب في تطوير تطبيقات الهاتف المحمول',
+'journey.intern1':'إعداد بيئة تطوير Flutter.',
+'journey.intern2':'التعاون ضمن فريق Agile في تطوير تطبيق للهاتف المحمول واختباره.',
+'journey.intern3':'تصحيح الأخطاء وإجراء الاختبارات الوظيفية.'
+
 }};
 const langButton=$('#language'),translated=$$('[data-i18n]');translated.forEach(el=>el.dataset.enHtml=el.innerHTML);
 let language='en';
